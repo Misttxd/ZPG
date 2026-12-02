@@ -22,7 +22,7 @@ public:
 
 
 
-        addLight(); // Point light at the centre of the Sun
+        addLight(Light::point(glm::vec3(0.0f), glm::vec3(1.0f), glm::vec3(1.0f, 0.0f, 0.0f))); // Point light at the centre of the Sun
 
         const float earthOrbitRadius = 0.62f;
         const float animationSpeed = 0.7f;

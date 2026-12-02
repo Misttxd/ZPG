@@ -20,9 +20,9 @@ public:
 		DrawableObject& ball3 = addObject(DrawableObjectFactory::create(ObjectType::Sphere, phongProgram));
 		DrawableObject& ball4 = addObject(DrawableObjectFactory::create(ObjectType::Sphere, phongProgram));
 	
-        addLight();
+        addLight(Light::point(glm::vec3(0.0f), glm::vec3(1.0f), glm::vec3(1.0f, 0.0f, 0.0f)));
 
-        ball1.material.color = glm::vec3(0.385f, 0.647f, 0.812f);
+        ball1.material.setColor(glm::vec3(0.385f, 0.647f, 0.812f));
         ball2.material = ball1.material;
         ball3.material = ball1.material;
         ball4.material = ball1.material;

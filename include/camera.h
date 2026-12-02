@@ -33,7 +33,7 @@ private:
 	glm::mat4 projectionMatrix;
 
 	glm::vec3 eye{ 0.0f, 0.0f, 3.0f };
-	glm::vec3 target{ 0.0f, 0.0f, -1.0f };
+	glm::vec3 target{ 0.0f, 0.0f, -1.0f }; 
 	glm::vec3 up{ 0.0f, 1.0f, 0.0f };
 
 	std::vector<ICameraObserver*> observers;

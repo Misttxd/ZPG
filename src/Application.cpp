@@ -16,8 +16,12 @@
 #include "Scenes/TransformationScene.hpp"
 #include "Scenes/SolarSystemScene.hpp"
 #include "Scenes/TriangleScene.hpp"
+#include "Scenes/ColorInterpolationScene.hpp"
 #include "Scenes/ForestScene.hpp"
 #include "Scenes/LightingScene.hpp"
+#include "Scenes/PhongAmbientScene.hpp"
+#include "Scenes/PhongDiffuseScene.hpp"
+#include "Scenes/PhongSpecularScene.hpp"
 #include "Scenes/AmbientLightScene.hpp"
 #include "Scenes/PointLightScene.hpp"
 #include "Scenes/DirectionalLightScene.hpp"
@@ -164,14 +168,18 @@ void Application::run()
 	//sceneManager.addScene(std::make_unique<LightingScene>());
 	//sceneManager.addScene(std::make_unique<CV8Scene>());
 	//sceneManager.addScene(std::make_unique<CV8SkydomeScene>());
-	//sceneManager.addScene(std::make_unique<FionaScene>());
+	sceneManager.addScene(std::make_unique<FionaScene>());
 	//sceneManager.addScene(std::make_unique<CV8ModelTestScene>());
-	//sceneManager.addScene(std::make_unique<CV9Scene>());
+	sceneManager.addScene(std::make_unique<CV9Scene>());
 	sceneManager.addScene(std::make_unique<AmbientLightScene>());
 	sceneManager.addScene(std::make_unique<PointLightScene>());
 	sceneManager.addScene(std::make_unique<DirectionalLightScene>());
 	sceneManager.addScene(std::make_unique<SpotLightScene>());
 	sceneManager.addScene(std::make_unique<CV11Scene>());
+	sceneManager.addScene(std::make_unique<PhongAmbientScene>());
+	sceneManager.addScene(std::make_unique<PhongDiffuseScene>());
+	sceneManager.addScene(std::make_unique<PhongSpecularScene>());
+	sceneManager.addScene(std::make_unique<ColorInterpolationScene>());
 	sceneManager.switchScene(1);
 
 	glfwSetWindowTitle(window, sceneManager.getActiveScene().getName().c_str());

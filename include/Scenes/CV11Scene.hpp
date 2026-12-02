@@ -20,7 +20,7 @@ public:
 
         ball = &addObject(DrawableObjectFactory::create(ObjectType::Sphere, program));
 
-        ball->material.color = glm::vec3(1.0f, 0.4f, 0.0f);
+        ball->material.setColor(glm::vec3(1.0f, 0.4f, 0.0f));
 
         path = ball->transformation.moveBezier(4.0f);
         ball->transformation.scale(0.2f);
@@ -38,7 +38,7 @@ public:
         path->addPoint(pos, elapsedTime);
         DrawableObject& marker = addObject(DrawableObjectFactory::create(ObjectType::Sphere, *pointProgram));
 
-        marker.material.color = glm::vec3(0.0f, 1.0f, 1.0f);
+        marker.material.setColor(glm::vec3(0.0f, 1.0f, 1.0f));
         marker.transformation.translate(pos.x, pos.y, pos.z);
         marker.transformation.scale(0.08f);
 
@@ -54,7 +54,7 @@ public:
       
             for (DrawableObject* pointMarker : pointMarkers)
             {
-                pointMarker->material.color = glm::vec3(0.0f, 1.0f, 0.0f); //green
+                pointMarker->material.setColor(glm::vec3(0.0f, 1.0f, 0.0f)); //green
             }
 
             std::puts("Ctvrty bod zadan, pohyb zacina.");
@@ -64,7 +64,7 @@ public:
         {
             for (DrawableObject* pointMarker : pointMarkers)
             {
-                pointMarker->material.color = glm::vec3(0.0f, 1.0f, 1.0f); //azure
+                pointMarker->material.setColor(glm::vec3(0.0f, 1.0f, 1.0f)); //azure
             }
         }
     }
@@ -83,7 +83,7 @@ public:
             pointMarkers.clear();
             ball->transformation.moveBezier(4.0f);
 
-            std::puts("Trasa resetovana. Zadej ctyri nove body.");
+            std::puts("Trasa resetovana. Zadej nove body.");
         }
     }
 private:

@@ -15,9 +15,8 @@ public:
         DrawableObject& skybox = addObject(DrawableObjectFactory::create(ObjectType::Skybox, skyProgram));
 
         glEnable(GL_TEXTURE_CUBE_MAP_SEAMLESS);
-        skybox.texture = skyboxTexture.getId();
-        skybox.textureTarget = GL_TEXTURE_CUBE_MAP;
-        //skybox.textureUnit = 4;
+        skybox.setTexture(skyboxTexture);
+
         skybox.alwaysOnTop = true;
 
 
@@ -27,20 +26,17 @@ public:
 
         ground.transformation.translate(0.0f, -0.7f, 0.0f);
         ground.transformation.scale(2.0f);
-        ground.texture = fenceTexture.getId();
-        //ground.textureUnit = 0;
+        ground.setTexture(fenceTexture);
 
         DrawableObject& shrek = addObject(DrawableObjectFactory::create(ObjectType::Shrek, program));
         shrek.transformation.translate(-1.15f, -0.7f, 0.0f);
         shrek.transformation.scale(0.55f);
-        shrek.texture = shrekTexture.getId();
-        //shrek.textureUnit = 1;
+        shrek.setTexture(shrekTexture);
 
         DrawableObject& toiled = addObject(DrawableObjectFactory::create(ObjectType::Toiled, program));
         toiled.transformation.translate(0.0f, -0.7f, 0.0f);
         toiled.transformation.scale(0.48f);
-        toiled.texture = toiledTexture.getId();
-        //toiled.textureUnit = 2;
+        toiled.setTexture(toiledTexture);
 
         DrawableObject& fiona = addObject(DrawableObjectFactory::create(ObjectType::Fiona, program));
 
@@ -49,8 +45,7 @@ public:
         fiona.transformation.rotate(0.0f, 0.0f, 1.0f, 0.0f, 45.0f);
 
 
-        fiona.texture = fionaTexture.getId();
-        //fiona.textureUnit = 3;
+        fiona.setTexture(fionaTexture);
     }
 
 private:

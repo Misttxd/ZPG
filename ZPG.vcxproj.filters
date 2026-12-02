@@ -150,6 +150,9 @@
     <None Include="shaders\phong.frag">
       <Filter>shaders</Filter>
     </None>
+    <None Include="shaders\lightingINSTANCED.vert">
+      <Filter>shaders</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Include\Application.h">
@@ -173,7 +176,7 @@
     <ClInclude Include="Include\InputManager.h">
       <Filter>Include</Filter>
     </ClInclude>
-    <ClInclude Include="Include\Light.h">
+    <ClInclude Include="Include\Light.hpp">
       <Filter>Include</Filter>
     </ClInclude>
     <ClInclude Include="Include\Material.h">

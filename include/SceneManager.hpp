@@ -35,17 +35,32 @@ public:
         return *scenes.at(activeScene);
     }
 
-    bool handleKey(int key, int action)
+    bool handleKey(int key, int action, int mods)
     {
         if (action != GLFW_PRESS || scenes.empty())
+        {
             return false;
+        }
 
         if (key >= GLFW_KEY_1 && key <= GLFW_KEY_9)
+        {
             switchScene(static_cast<std::size_t>(key - GLFW_KEY_1));
+        }
+
+        if (key == GLFW_KEY_TAB && (mods & GLFW_MOD_SHIFT))
+        {
+            switchScene((activeScene + scenes.size() - 1) % scenes.size());
+        }
+
         else if (key == GLFW_KEY_TAB)
+        {
             switchScene((activeScene + 1) % scenes.size());
+        }
+        
         else
+        {
             return false;
+        }
 
         return true;
     }

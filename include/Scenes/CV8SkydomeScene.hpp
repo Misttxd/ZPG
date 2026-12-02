@@ -16,7 +16,7 @@ public:
         ShaderProgram& skyProgram = addShaderProgram("shaders/skybox.vert", "shaders/skydome.frag");
         DrawableObject& dome = addObject(DrawableObjectFactory::create(ObjectType::Sphere, skyProgram));
 
-        dome.texture = skydomeTexture.getId();
+        dome.setTexture(skydomeTexture);
 
         dome.alwaysOnTop = true;
 
@@ -27,28 +27,28 @@ public:
         ground.transformation.translate(0.0f, -0.7f, 0.0f);
         ground.transformation.scale(2.0f);
 
-        ground.texture = fenceTexture.getId();
+        ground.setTexture(fenceTexture);
 
 
         DrawableObject& shrek = addObject(DrawableObjectFactory::create(ObjectType::Shrek, program));
         shrek.transformation.translate(-1.15f, -0.7f, 0.0f);
         shrek.transformation.scale(0.55f);
 
-        shrek.texture = shrekTexture.getId();
+        shrek.setTexture(shrekTexture);
 
 
         DrawableObject& toiled = addObject(DrawableObjectFactory::create(ObjectType::Toiled, program));
         toiled.transformation.translate(0.0f, -0.7f, 0.0f);
         toiled.transformation.scale(0.48f);
 
-        toiled.texture = toiledTexture.getId();
+        toiled.setTexture(toiledTexture);
 
 
         DrawableObject& fiona = addObject(DrawableObjectFactory::create(ObjectType::Fiona, program));
         fiona.transformation.translate(1.05f, -0.7f, 0.0f);
         fiona.transformation.scale(0.55f);
 
-        fiona.texture = fionaTexture.getId();
+        fiona.setTexture(fionaTexture);
 
     }
 

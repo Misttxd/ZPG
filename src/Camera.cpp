@@ -13,7 +13,9 @@ Camera::Camera()
 void Camera::setPerspective(int width, int height)
 {
     if (width <= 0 || height <= 0)
+    {
         return;
+    }
 
     projectionMatrix = glm::perspective(glm::radians(60.0f), static_cast<float>(width) / height, 0.1f, 100.0f);
 

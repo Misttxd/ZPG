@@ -17,72 +17,96 @@ public:
     ForestScene(const char* name = "Forest") : Scene(name)
     {
         createCamera();
+
+
+        // Shader programy
         ShaderProgram& skyProgram = addShaderProgram("shaders/skybox.vert", "shaders/skybox.frag");
+        ShaderProgram& treeProgram = addShaderProgram("shaders/lightingINSTANCED.vert", "shaders/phong.frag");
+        ShaderProgram& groundProgram = addShaderProgram("shaders/lighting.vert", "shaders/phong.frag");
+        ShaderProgram& bushProgram = addShaderProgram("shaders/lightingINSTANCED.vert", "shaders/phong.frag");
+        ShaderProgram& fireflyProgram = addShaderProgram("shaders/lighting.vert", "shaders/ambient.frag");
+        shrekProgram = &addShaderProgram("shaders/lighting.vert", "shaders/phong.frag");
+        ShaderProgram& moonProgram = addShaderProgram("shaders/lighting.vert", "shaders/phong.frag");
+
+        treeProgram.setUniformInt("isTree", 1);
+        groundProgram.setUniformInt("useTexture", 1);
+        groundProgram.setUniform("textureRepeat", 50.0f); //TODO L
+        shrekProgram->setUniformInt("useTexture", 1);
+        moonProgram.setUniformInt("useTexture", 1);
+
+
+        // Materialy
+        Material forestMaterial;
+        forestMaterial.setAmbient(glm::vec3(0.002f));
+        forestMaterial.setSpecularStrength(0.05f);
+
+
+        // Skybox
         DrawableObject& skybox = addObject(DrawableObjectFactory::create(ObjectType::Skybox, skyProgram));
         glEnable(GL_TEXTURE_CUBE_MAP_SEAMLESS);
-        skybox.texture = skyboxTexture.getId();
-        skybox.textureTarget = GL_TEXTURE_CUBE_MAP;
+        skybox.setTexture(skyboxTexture);
         skybox.alwaysOnTop = true;
         skybox.setId(0);
 
-        ShaderProgram& treeProgram = addShaderProgram("shaders/lighting.vert", "shaders/phong.frag");
-        treeProgram.setUniformInt("isTree", 1);
 
-        ShaderProgram& groundProgram = addShaderProgram("shaders/lighting.vert", "shaders/phong.frag");
-        groundProgram.setUniformInt("useTexture", 1);
-        groundProgram.setUniform("textureRepeat", 50.0f); //TODO L
-         
-        ShaderProgram& bushProgram = addShaderProgram("shaders/lighting.vert", "shaders/phong.frag");
-        ShaderProgram& fireflyProgram = addShaderProgram("shaders/lighting.vert", "shaders/ambient.frag");
-        shrekProgram = &addShaderProgram("shaders/lighting.vert", "shaders/phong.frag");
-        shrekProgram->setUniformInt("useTexture", 1);
-
-        ShaderProgram& moonProgram = addShaderProgram("shaders/lighting.vert", "shaders/phong.frag");
+        // Mesic
         moon.object = &addObject(DrawableObjectFactory::create(ObjectType::Majoras_Mask, moonProgram));
-        moonProgram.setUniformInt("useTexture", 1);
-        moon.object->texture = moonTexture.getId();
+        moon.object->setTexture(moonTexture);
         moon.object->transformation.translate(0.0f, 20.0f, -30.0f);
         moon.object->transformation.scale(0.1f);
-        moon.object->transformation.rotate(0.0f, 0.0f, 0.0f, 1.0f); // Ikonický Zelda náklon hlavy do strany (roll)
-        moon.object->transformation.rotate(25.0f, 1.0f, 0.0f, 0.0f);  // Sklonění obličeje dolů směrem k hráči (pitch)
-        moon.object->transformation.rotate(90.0f, 0.0f, 1.0f, 0.0f);  // Otočení obličeje dopředu k hráči (+Z)
+        moon.object->transformation.rotate(0.0f, 0.0f, 0.0f, 1.0f); // náklon hlavy do strany (roll)
+        moon.object->transformation.rotate(25.0f, 1.0f, 0.0f, 0.0f);  // Sklonění obličeje dolů (pitch)
+        moon.object->transformation.rotate(90.0f, 0.0f, 1.0f, 0.0f);  // Otočení obličeje dopředu (+Z)
         moon.object->transformation.rotate(90.0f, 0.0f, 0.0f, 1.0f);  // Narovnání modelu (oči nahoře, pusa dole)
-        moon.object->material.ambient = glm::vec3(0.5f);
-
-
+        moon.object->material.setAmbient(glm::vec3(0.5f));
         
 
-        Material forestMaterial;
-        forestMaterial.ambient = glm::vec3(0.002f);
-        forestMaterial.specularStrength = 0.05f;
-
+        // Zeme
         DrawableObject& ground = addObject(DrawableObjectFactory::create(ObjectType::TexturedGround, groundProgram));
         ground.material = forestMaterial;
-        ground.texture = grassTexture.getId();
+        ground.setTexture(grassTexture);
         ground.transformation.translate(0.0f, -1.5f, -13.5f);
         ground.transformation.scale(50.0f);
 
-        const int bushesCount = 20;
-        const int treeCount = 74;
+        // Stromy a trava
+        const int bushesCount = 1000;
+        const int treeCount = 100;
+
+        DrawableObject& tree = addObject(DrawableObjectFactory::create(ObjectType::Tree, treeProgram));
+        tree.material = forestMaterial;
+
+        std::vector<glm::mat4> treeMatrices;
 
         for (int i = 0; i < treeCount; i++)
         {
-            DrawableObject& tree = addObject(DrawableObjectFactory::create(ObjectType::Tree, treeProgram));
-            tree.material = forestMaterial;
-            tree.transformation.translate(randomFloat(-10.0f, 10.0f), -1.5f, randomFloat(-25.0f, -2.0f));
-            tree.transformation.rotate(randomFloat(0.0f, 360.0f), 0.0f, 1.0f, 0.0f);
-            tree.transformation.scale(0.4f * randomFloat(0.6f, 1.2f));
+            Transformation treeTransformation;
+            treeTransformation.translate(randomFloat(-45.0f, 45.0f), -1.5f, randomFloat(-58.0f, 31.0f));
+            treeTransformation.rotate(randomFloat(0.0f, 360.0f), 0.0f, 1.0f, 0.0f);
+            treeTransformation.scale(0.4f * randomFloat(0.6f, 1.2f));
+
+            treeMatrices.push_back(treeTransformation.getMatrix());
         }
+
+        tree.setInstanceMatrices(treeMatrices);
+
+        DrawableObject& bush = addObject(DrawableObjectFactory::create(ObjectType::Bush, bushProgram));
+        bush.material = forestMaterial;
+        bush.material.setColor(glm::vec3(0.27f, 0.70f, 0.12f));
+
+        std::vector<glm::mat4> bushMatrices;
 
         for (int i = 0; i < bushesCount; i++)
         {
-            DrawableObject& bush = addObject(DrawableObjectFactory::create(ObjectType::Bush, bushProgram));
-            bush.material = forestMaterial;
-            bush.material.color = glm::vec3(0.27f, 0.70f, 0.12f);
-            bush.transformation.translate(randomFloat(-10.0f, 10.0f), -1.5f, randomFloat(-25.0f, -2.0f));
-            bush.transformation.scale(2.0f * randomFloat(0.9f, 1.1f));
+            Transformation bushTransformation;
+            bushTransformation.translate(randomFloat(-45.0f, 45.0f), -1.5f, randomFloat(-58.0f, 31.0f));
+            bushTransformation.scale(1.0f * randomFloat(0.9f, 1.1f));
+
+            bushMatrices.push_back(bushTransformation.getMatrix());
         }
 
+        bush.setInstanceMatrices(bushMatrices);
+
+        // Svetlusky
         for (int i = 0; i < FireFlyCount; i++)
         {
             Firefly& firefly = fireflies[i];
@@ -90,12 +114,13 @@ public:
             firefly.light = &addLight(Light::point(firefly.center, glm::vec3(1.0f, 0.85f, 0.3f), glm::vec3(1.0f, 0.3f, 0.4f)));
 
             firefly.object = &addObject(DrawableObjectFactory::create(ObjectType::Sphere, fireflyProgram));
-            firefly.object->material.color = firefly.light->color;
+            firefly.object->material.setColor(firefly.light->color);
 
             moveFirefly(i);
         }
 
-        moon.light = &addLight(Light::directional(glm::vec3(0.0f, -20.0f, 30.0f), glm::vec3(0.1f)));
+        // Svetlo mesice a baterka
+        moon.light = &addLight(Light::directional(glm::vec3(0.0f, -20.0f, 30.0f), glm::vec3(1.1f)));
 
 
         flashlight = &addLight(Light::spot(
@@ -103,7 +128,7 @@ public:
             glm::vec3(0.0f, 0.0f, 0.0f),        // smer
             glm::vec3(1.0f),                    // barva a intenzita
             glm::vec3(1.0f, 0.09f, 0.032f),     // konstantni, linearni a kvadraticky utlum
-            0.90, 0.95                          // aplha beta
+            0.90f, 0.95f                        // aplha beta
             ));
 
 
@@ -143,7 +168,7 @@ public:
                 shrekPosition.y = -1.5f; // Výška země v lese.
 
                 shrek = &addObject(DrawableObjectFactory::create(ObjectType::Shrek, *shrekProgram));
-                shrek->texture = shrekTexture.getId();
+                shrek->setTexture(shrekTexture);
                 shrek->transformation.translate(shrekPosition.x, shrekPosition.y, shrekPosition.z);
                 shrek->transformation.scale(0.83f);
 
