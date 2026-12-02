@@ -13,9 +13,9 @@ public:
         ShaderProgram& fireflyProgram = addShaderProgram("shaders/lighting.vert", "shaders/ambient.frag");
 
         Material material;
-        material.color = glm::vec3(0.385f, 0.647f, 0.812f);
-        material.ambient = material.color * 0.03f;
-        material.specularStrength = 0.5f;
+        material.setColor(glm::vec3(0.385f, 0.647f, 0.812f));
+        material.setAmbient(material.color * 0.03f);
+        material.setSpecularStrength(0.5f);
         material.shininess = 32.0f;
 
         const glm::vec3 positions[] = {
@@ -38,15 +38,15 @@ public:
         ground.transformation.translate(0.0f, -1.2f, -1.0f);
         ground.transformation.scale(3.0f);
 
-        addLight(Light::spot(glm::vec3(0.0f, 2.0f, 2.0f), glm::vec3(0.0f, -2.85f, -2.3f), glm::vec3(1.0f), glm::vec3(1.0f, 0.05f, 0.01f) , 0.9, 0.95));
+        addLight(Light::spot(glm::vec3(0.0f, 2.0f, 2.0f), glm::vec3(0.0f, -2.85f, -2.3f), glm::vec3(1.0f), glm::vec3(1.0f, 0.05f, 0.01f) , 0.9f, 0.95f));
 
 
         DrawableObject &object = addObject(DrawableObjectFactory::create(ObjectType::Sphere, fireflyProgram));
 
-        object.material.color = glm::vec3(1.0f, 0.0f, 0.0f);
+        object.material.setColor(glm::vec3(1.0f, 0.0f, 0.0f));
 
         object.transformation.translate(0.0f, 2.0f, 2.0f);
-        object.transformation.scale(0.2);
+        object.transformation.scale(0.2f);
 
 
           

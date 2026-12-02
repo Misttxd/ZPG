@@ -19,16 +19,13 @@ public:
     {
         //Camera
         Camera& camera = createCamera();
-        camera.move(-1.0f, 0.0f, 0.0f, 10.0 / 3.0);
-        camera.move(0.0f, 0.0f, 1.0f, 3.8 / 3.0);
-        camera.rotate(0.0f, 130.0f);
 
         //Skybox
         ShaderProgram& skyProgram = addShaderProgram("shaders/skybox.vert", "shaders/skybox.frag");
         DrawableObject& skybox = addObject(DrawableObjectFactory::create(ObjectType::Skybox, skyProgram));
         glEnable(GL_TEXTURE_CUBE_MAP_SEAMLESS);
-        skybox.texture = skyboxTexture.getId();
-        skybox.textureTarget = GL_TEXTURE_CUBE_MAP;
+        skybox.setTexture(skyboxTexture);
+
         skybox.alwaysOnTop = true;
         skybox.setId(0);
 
@@ -36,7 +33,7 @@ public:
         ShaderProgram& terrainProgram = addShaderProgram("shaders/texture.vert", "shaders/texture.frag");
         DrawableObject& terrain = addObject(DrawableObjectFactory::create(ObjectType::Terrain, terrainProgram));
         terrainId = terrain.getId();
-        terrain.texture = grassTexture.getId();
+        terrain.setTexture(grassTexture);
         terrain.transformation.scale(0.30f);
 
         //Model shaders
@@ -47,18 +44,16 @@ public:
         outlineProgram = &addShaderProgram("shaders/lighting.vert", "shaders/ambient.frag");
 
         //light
-        addLight().position = glm::vec3(-10.0f, 25.0f, 10.0f);
-        Light& fillLight = addLight();
-        fillLight.position = glm::vec3(10.0f, 6.0f, -15.0f);
-        fillLight.color = glm::vec3(0.5f);
+        addLight(Light::point(glm::vec3(-10.0f, 25.0f, 10.0f), glm::vec3(1.0f), glm::vec3(1.0f, 0.0f, 0.0f)));
+        addLight(Light::point(glm::vec3(10.0f, 6.0f, -15.0f), glm::vec3(0.5f), glm::vec3(1.0f, 0.0f, 0.0f)));
 
        
         const int treeCount = 12;
         for (int i = 0; i < treeCount; i++)
         {
             DrawableObject& tree = addObject(DrawableObjectFactory::create(ObjectType::Tree, *treeProgram));
-            tree.material.ambient = glm::vec3(0.08f);
-            tree.material.specularStrength = 0.05f;
+            tree.material.setAmbient(glm::vec3(0.08f));
+            tree.material.setSpecularStrength(0.05f);
             tree.transformation.translate(randomFloat(-8.0f, 8.0f), 0.0f, randomFloat(-8.0f, 5.0f));
             tree.transformation.rotate(randomFloat(0.0f, 360.0f), 0.0f, 1.0f, 0.0f);
             tree.transformation.scale(0.42f * randomFloat(0.6f, 1.2f));
@@ -239,6 +234,8 @@ private:
         }
     }
 
+
+
     DrawableObject& addSelectedModel(const glm::vec3& pos)
     {
         switch (modelToPlace)
@@ -246,8 +243,8 @@ private:
         case ObjectType::Tree:
         {
             DrawableObject& tree = addObject(DrawableObjectFactory::create(ObjectType::Tree, *treeProgram));
-            tree.material.ambient = glm::vec3(0.08f);
-            tree.material.specularStrength = 0.05f;
+            tree.material.setAmbient(glm::vec3(0.08f));
+            tree.material.setSpecularStrength(0.05f);
             tree.transformation.translate(pos.x, pos.y, pos.z);
             tree.transformation.rotate(randomFloat(0.0f, 360.0f), 0.0f, 1.0f, 0.0f);
             tree.transformation.scale(0.42f * randomFloat(0.6f, 1.2f));
@@ -257,26 +254,26 @@ private:
         case ObjectType::Bush:
         {
             DrawableObject& bush = addObject(DrawableObjectFactory::create(ObjectType::Bush, *bushProgram));
-            bush.material.color = glm::vec3(0.27f, 0.70f, 0.12f);
+            bush.material.setColor(glm::vec3(0.27f, 0.70f, 0.12f));
             bush.transformation.translate(pos.x, pos.y, pos.z);
             bush.transformation.scale(2.0f);
             return bush;
         }
         case ObjectType::Shrek:
-            return addTexturedModel(ObjectType::Shrek, shrekTexture.getId(), pos, 0.83f);
+            return addTexturedModel(ObjectType::Shrek, shrekTexture, pos, 0.83f);
 
         case ObjectType::Fiona:
-            return addTexturedModel(ObjectType::Fiona, fionaTexture.getId(), pos, 0.83f);
+            return addTexturedModel(ObjectType::Fiona, fionaTexture, pos, 0.83f);
         default:
-            return addTexturedModel(ObjectType::Toiled, toiletTexture.getId(), pos, 0.48f);
+            return addTexturedModel(ObjectType::Toiled, toiletTexture, pos, 0.48f);
         }
     }
     
 
-    DrawableObject& addTexturedModel(ObjectType type, GLuint texture, const glm::vec3& pos, float scale)
+    DrawableObject& addTexturedModel(ObjectType type, const Texture& texture, const glm::vec3& pos, float scale)
     {
         DrawableObject& object = addObject(DrawableObjectFactory::create(type, *texturedModelProgram));
-        object.texture = texture;
+        object.setTexture(texture);
         object.transformation.translate(pos.x, pos.y, pos.z);
         object.transformation.scale(scale);
         return object;

@@ -48,13 +48,16 @@ void Scene::Draw()
 	glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
 
 
-    for (const auto& program : shaderPrograms)
+
+	for (const auto& program : shaderPrograms)
 	{
 		program->setLights(lights);
 	}
 
 	for (const auto& object : drawableObjects)
 	{
+
+
 		glStencilFunc(GL_ALWAYS, object->getId(), 0xFF);
 		object->draw(elapsedTime);
 	}
@@ -148,9 +151,9 @@ Camera* Scene::getCamera()
 
 Light& Scene::addLight(const Light& light)
 {
-    if (lights.size() >= MaxLights)
+	if (lights.size() >= Light::MaxLights)
 	{
-		throw std::runtime_error("Scene supports at most 4 lights.");
+		throw std::runtime_error("Maximum number of lights reached.");
 	}
     lights.push_back(std::make_unique<Light>(light));
     return *lights.back();

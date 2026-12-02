@@ -4,6 +4,7 @@
 #include <memory>
 
 #include "ShaderProgram.h"
+
 class DrawableObject;
 
 class Camera;
@@ -27,13 +28,14 @@ public:
 	DrawableObject& addObject(std::unique_ptr<DrawableObject> object);
 	void clear();
 
-    static constexpr int MaxLights = 20; //eq to max lights
-    Light& addLight(const Light& light = Light());
+    Light& addLight(const Light& light);
     void removeLight(const Light& light);
 
 	void readClickedPixel(GLint x, GLint y, int width, int height);
 
 	Camera* getCamera();
+
+
 
 
 	virtual bool wantsPreviewWindow() const 
@@ -53,10 +55,12 @@ private:
 
 
 
+
 protected:
 	std::vector<std::unique_ptr<Light>> lights;
 	double elapsedTime = 0.0;
 	DrawableObject* findObject(GLuint id);
 	Camera& createCamera();
+
 };
 

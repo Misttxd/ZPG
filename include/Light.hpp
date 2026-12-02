@@ -24,6 +24,7 @@ public:
         light.position = position;
         light.color = color;
         light.attenuationFactors = attenuation;
+
         return light;
     }
 
@@ -33,14 +34,18 @@ public:
         light.type = Directional;
         light.direction = direction;
         light.color = color;
+
         return light;
     }
 
     static Light spot(const glm::vec3& position, const glm::vec3& direction, const glm::vec3& color, const glm::vec3& attenuation, float alpha = 0.87f + 0.03f, float beta = 0.92f + 0.03f)
     {
-        Light light = point(position, color, attenuation);
+        Light light;
         light.type = SpotLight;
+        light.position = position;
         light.direction = direction;
+        light.color = color;
+        light.attenuationFactors = attenuation;
 
         light.alpha = alpha; // cosine of the outer angle
         light.beta = beta;   // cosine of the inner angle
@@ -48,6 +53,18 @@ public:
         return light;
     }
 
-    Type type = Point;
+    Type getType() const
+    {
+        return type;
+    }
+
+    
     glm::vec3 direction = glm::vec3(0.0f, -1.0f, 0.0f);
+
+    static constexpr int MaxLights = 20;
+
+private:
+    Light() = default; //private constructor
+
+    Type type;
 };

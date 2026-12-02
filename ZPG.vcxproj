@@ -33,6 +33,7 @@
     <ClCompile Include="src\Transformation.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="include\BezierCurve.hpp" />
     <ClInclude Include="include\PathTransformation.hpp" />
     <ClInclude Include="include\Scenes\ModelPreviewScene.hpp" />
     <ClInclude Include="Models\clock.h" />
@@ -40,6 +41,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="shaders\blinnPhong.frag" />
+    <None Include="shaders\lightingINSTANCED.vert" />
     <None Include="shaders\skybox.frag" />
     <None Include="shaders\skybox.vert" />
     <None Include="shaders\skydome.frag" />
@@ -67,7 +69,7 @@
     <ClInclude Include="Include\ICameraObserver.h" />
     <ClInclude Include="Include\ITransformation.hpp" />
     <ClInclude Include="Include\InputManager.h" />
-    <ClInclude Include="Include\Light.h" />
+    <ClInclude Include="Include\Light.hpp" />
     <ClInclude Include="Include\Material.h" />
     <ClInclude Include="Include\Model.h" />
     <ClInclude Include="Include\OpenGL.h" />
@@ -81,6 +83,10 @@
     <ClInclude Include="Include\Scenes\ForestScene.hpp" />
     <ClInclude Include="include\Scenes\CV11Scene.hpp" />
     <ClInclude Include="Include\Scenes\LightingScene.hpp" />
+    <ClInclude Include="Include\Scenes\ColorInterpolationScene.hpp" />
+    <ClInclude Include="Include\Scenes\PhongAmbientScene.hpp" />
+    <ClInclude Include="Include\Scenes\PhongDiffuseScene.hpp" />
+    <ClInclude Include="Include\Scenes\PhongSpecularScene.hpp" />
     <ClInclude Include="Include\Scenes\AmbientLightScene.hpp" />
     <ClInclude Include="Include\Scenes\PointLightScene.hpp" />
     <ClInclude Include="Include\Scenes\DirectionalLightScene.hpp" />

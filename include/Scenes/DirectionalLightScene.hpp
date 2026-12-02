@@ -12,9 +12,9 @@ public:
         ShaderProgram& program = addShaderProgram("shaders/lighting.vert", "shaders/phong.frag");
 
         Material material;
-        material.color = glm::vec3(0.385f, 0.647f, 0.812f);
-        material.ambient = material.color * 0.03f;
-        material.specularStrength = 0.5f;
+        material.setColor(glm::vec3(0.385f, 0.647f, 0.812f));
+        material.setAmbient(material.color * 0.03f);
+        material.setSpecularStrength(0.5f);
         material.shininess = 32.0f;
 
         const glm::vec3 positions[] = {

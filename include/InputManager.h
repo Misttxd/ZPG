@@ -1,4 +1,4 @@
-#pragma once
+ #pragma once
 
 #include "SceneManager.hpp"
 
@@ -7,7 +7,7 @@ class InputManager
 public:
     InputManager(GLFWwindow*& window, SceneManager& sceneManager): window(window), sceneManager(sceneManager) {}
 
-    void handleKey(int key, int action);
+    void handleKey(int key, int action, int mods = 0);
     void handleResize(int width, int height);
     void handleScroll(double yoffset);
     void handleMouseButton(int button, int action);

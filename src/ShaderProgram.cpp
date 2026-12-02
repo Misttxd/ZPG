@@ -23,6 +23,8 @@ ShaderProgram::~ShaderProgram()
 	{
 		glDeleteProgram(shaderProgram);
 		glDeleteBuffers(1, &lightBuffer);
+
+
 	}
 }
 
@@ -62,6 +64,8 @@ void ShaderProgram::use()
 	{
 		glBindBufferBase(GL_UNIFORM_BUFFER, 0, lightBuffer);
 	}
+
+
 }
 
 
@@ -163,22 +167,29 @@ void ShaderProgram::setUniformInt(const char* name, int value)
 
 void ShaderProgram::setMaterial(const Material& material)
 {
-    // Different shading models use different parts of the material.
     if (hasUniform("objectColor"))
-        setUniform("objectColor", material.color.x, material.color.y, material.color.z);
+	{
+		setUniform("objectColor", material.color.x, material.color.y, material.color.z);
+	}
     if (hasUniform("materialAmbient"))
-        setUniform("materialAmbient", material.ambient.x, material.ambient.y, material.ambient.z);
+	{
+		setUniform("materialAmbient", material.ambient.x, material.ambient.y, material.ambient.z);
+	}
     if (hasUniform("specularStrength"))
-        setUniform("specularStrength", material.specularStrength);
+	{
+		setUniform("specularStrength", material.specularStrength);
+	}
     if (hasUniform("shininess"))
-        setUniform("shininess", material.shininess);
+	{
+		setUniform("shininess", material.shininess);
+	}
 }
 
 void ShaderProgram::setLights(const std::vector<std::unique_ptr<Light>>& lights)
 {
 	if (lightBuffer != 0)
 	{
-		LightData data[20]{};
+		LightData data[Light::MaxLights]{};
 
 		for (size_t i = 0; i < lights.size(); i++)
 		{
@@ -186,7 +197,7 @@ void ShaderProgram::setLights(const std::vector<std::unique_ptr<Light>>& lights)
 			const glm::vec4 color(light.color, 1.0f);
 			data[i] = 
 			{
-				glm::vec4(light.position, 1.0f), color, color, glm::vec4(light.direction, static_cast<float>(light.type))
+				glm::vec4(light.position, 1.0f), color, color, glm::vec4(light.direction, static_cast<float>(light.getType()))
 			};
 
 			const std::string name = "lightAttenuations[" + std::to_string(i) + "]";
@@ -194,7 +205,9 @@ void ShaderProgram::setLights(const std::vector<std::unique_ptr<Light>>& lights)
 			{
 				setUniform(name.c_str(), light.attenuationFactors.x, light.attenuationFactors.y, light.attenuationFactors.z);
 			}
-			if (light.type == Light::SpotLight)
+
+
+			if (light.getType() == Light::SpotLight)
 			{
 				if (hasUniform("alpha"))
 				{
@@ -213,3 +226,6 @@ void ShaderProgram::setLights(const std::vector<std::unique_ptr<Light>>& lights)
 		setUniformInt("numberOfLights", static_cast<int>(lights.size()));
 	}
 }
+
+
+

@@ -6,11 +6,11 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include "../Libraries/stb/stb_image.h"
 
-Texture::Texture(const char* path) : id(loadTexture(path))
+Texture::Texture(const char* path) : id(loadTexture(path)), target(GL_TEXTURE_2D)
 {
 }
 
-Texture::Texture(const char* const (&paths)[6]) : id(loadCubemap(paths))
+Texture::Texture(const char* const (&paths)[6]) : id(loadCubemap(paths)), target(GL_TEXTURE_CUBE_MAP)
 {
 }
 
@@ -19,14 +19,22 @@ Texture::~Texture()
     glDeleteTextures(1, &id);
 }
 
-GLuint loadTexture(const char* path)
+void Texture::bind(int unit) const
+{
+    glActiveTexture(GL_TEXTURE0 + unit);
+    glBindTexture(target, id);
+}
+
+GLuint Texture::loadTexture(const char* path)
 {
     int width, height, channels;
     stbi_set_flip_vertically_on_load(true);
     unsigned char* data = stbi_load(path, &width, &height, &channels, 4);
 
     if (!data)
+    {
         throw std::runtime_error(std::string("Error loading texture: ") + path);
+    }
 
     GLuint tex = 0;
     glGenTextures(1, &tex);
@@ -44,7 +52,7 @@ GLuint loadTexture(const char* path)
     return tex;
 }
 
-GLuint loadCubemap(const char* const (&paths)[6])
+GLuint Texture::loadCubemap(const char* const (&paths)[6])
 {
     GLuint tex = 0;
     glGenTextures(1, &tex);

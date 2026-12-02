@@ -22,7 +22,10 @@ uniform bool isTree = false;
 
 uniform bool useVertexColor = false;
 
-#define MAX_LIGHTS 20
+#ifndef MAX_LIGHTS
+#define MAX_LIGHTS 02 //overwritten by shader.cpp line 50
+#endif
+
 struct Light
 {
     vec4 position;
@@ -35,6 +38,9 @@ layout(std140) uniform LightBuffer
 {
     Light lights[MAX_LIGHTS];
 };
+
+
+
 uniform int numberOfLights;
 uniform vec3 lightAttenuations[MAX_LIGHTS];
 
@@ -50,14 +56,17 @@ float attenuation(float d, float c, float l, float q)
     return clamp(att, 0.0, 1.0);
 }
 
+
+
 void main(void)
 {
-    vec3 N = normalize(worldNormal);
-    vec3 V = normalize(cameraPosition - worldPosition.xyz);
+    vec3 normalVector = normalize(worldNormal);
+    vec3 normalizedFragmentToCameraVector = normalize(cameraPosition - worldPosition.xyz);
 
     vec3 surfaceColor = objectColor;
     vec4 ambient = vec4(materialAmbient, 1.0);
-    if (useTexture)
+
+    if (useTexture) //texture
     {
         vec3 texel = texture(textureUnitID, uv).rgb;
         surfaceColor *= texel;
@@ -68,16 +77,18 @@ void main(void)
     for (int i = 0; i < numberOfLights; i++)
     {
         int type = int(lights[i].direction.w); // direction.xyz = directions | direction.w = enum type
-        vec3 lightToVector = lights[i].position.xyz - worldPosition.xyz;
+
+
+        vec3 fragmentToLightVector = lights[i].position.xyz - worldPosition.xyz;
 
         if (type == 1) // smerove
         {
-            lightToVector = -lights[i].direction.xyz;
+            fragmentToLightVector = -lights[i].direction.xyz;
         }
 
-        vec3 L = normalize(lightToVector);
+        vec3 normalizedFragmentToLight = normalize(fragmentToLightVector);
 
-        float dotProduct = max(dot(N, L), 0.0);
+        float dotProduct = max(dot(normalVector, normalizedFragmentToLight), 0.0);
         vec4 diffuse = dotProduct * vec4(surfaceColor, 1.0);
 
         if (isTree || useVertexColor) // Strom nebo model s vlastni barvou vrcholu
@@ -88,14 +99,14 @@ void main(void)
         float spec = 0.0;
         if (dotProduct > 0.0)
         {
-            vec3 R = reflect(-L, N);
-            spec = pow(max(dot(R, V), 0.0), shininess);
+            vec3 reflectedLight = reflect(-normalizedFragmentToLight, normalVector);
+            spec = pow(max(dot(reflectedLight, normalizedFragmentToCameraVector), 0.0), shininess);
         }
 
 
 //        if (type == 2) // reflektor sharp edge
 //        {
-//            float spot = dot(normalize(lights[i].direction.xyz), -L);
+//            float spot = dot(normalize(lights[i].direction.xyz), -normalizedFragmentToLight);
 //            if (spot < 0.99)
 //            {
 //                spec = 0.0;
@@ -105,7 +116,7 @@ void main(void)
 
         if (type == 2) // reflektor
         {
-            float spot = dot(normalize(lights[i].direction.xyz), -L);
+            float spot = dot(normalize(lights[i].direction.xyz), -normalizedFragmentToLight);
 
 //            float alpha = 0.87+0.03; // no light
 //            //between = smooth transition
@@ -115,6 +126,8 @@ void main(void)
 
             spec *= intens;
             diffuse *= intens;
+
+
         }
 
         vec4 specular = vec4(vec3(specularStrength * spec), 0.0);
@@ -127,7 +140,7 @@ void main(void)
         }
         else if (type == 0 || type == 2) // bodove nebo reflektor
         {
-            att = attenuation(length(lightToVector), lightAttenuations[i].x, lightAttenuations[i].y, lightAttenuations[i].z);
+            att = attenuation(length(fragmentToLightVector), lightAttenuations[i].x, lightAttenuations[i].y, lightAttenuations[i].z);
         }
 
         result += att * (lights[i].diffuse * diffuse + lights[i].specular * specular);

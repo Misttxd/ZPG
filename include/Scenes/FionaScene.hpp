@@ -20,8 +20,7 @@ public:
         fiona.transformation.rotate(0.0f, 0.0f, 1.0f, 0.0f, 45.0f);
 
 
-        fiona.texture = fionaTexture.getId();
-        //fiona.textureUnit = 3;
+        fiona.setTexture(fionaTexture);
     }
 
 private:

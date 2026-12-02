@@ -1,7 +1,7 @@
 #version 330 core
 
-layout(location = 0) in vec3 vp;
-layout(location = 1) in vec3 vn;
+layout(location = 0) in vec3 vertexPosition;
+layout(location = 1) in vec3 vertexNormal;
 layout(location = 2) in vec3 colorNormal;
 
 uniform mat4 modelMatrix;
@@ -19,9 +19,9 @@ out vec2 uv;
 void main(void)
 {
     uv = colorNormal.xy * textureRepeat;
-    worldPosition = modelMatrix * vec4(vp, 1.0);
+    worldPosition = modelMatrix * vec4(vertexPosition, 1.0);
     mat3 normalMatrix = transpose(inverse(mat3(modelMatrix)));
-    worldNormal = normalMatrix * vn;
+    worldNormal = normalMatrix * vertexNormal;
 
     if (useVertexColor) // Model ma na location 1 barvu a na location 2 normalu
     {
@@ -43,7 +43,7 @@ void main(void)
     } 
     else if (useVertexColor) // Barva ulozena primo ve vrcholech modelu
     {
-        vertexColor = vn;
+        vertexColor = vertexNormal;
     }
     else {
         vertexColor = vec3(1.0);

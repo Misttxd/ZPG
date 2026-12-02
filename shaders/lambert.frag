@@ -7,11 +7,14 @@ in vec3 vertexColor;
 uniform vec3 objectColor;
 uniform vec3 materialAmbient;
 
-// Stejne prepinace barev jako ve spolecnem Phongove shaderu.
+// Stejne prepinace barev jako ve spolecnem Phongove shaderu
 uniform bool isTree = false;
 uniform bool useVertexColor = false;
 
-#define MAX_LIGHTS 4
+#ifndef MAX_LIGHTS
+#define MAX_LIGHTS 20 //overwritten by shader.cpp line 50
+#endif
+
 struct Light
 {
     vec4 position;
@@ -41,7 +44,7 @@ float attenuation(float d, float c, float l, float q)
 
 void main(void)
 {
-    vec3 N = normalize(worldNormal);
+    vec3 normalVector = normalize(worldNormal);
 
     vec4 ambient = vec4(materialAmbient, 1.0);
     vec4 result = ambient;
@@ -49,16 +52,16 @@ void main(void)
     for (int index = 0; index < numberOfLights; index++)
     {
         int type = int(lights[index].direction.w); // direction.xyz = directions | direction.w = enum type
-        vec3 lightToVector = lights[index].position.xyz - worldPosition.xyz;
+        vec3 fragmentToLightVector = lights[index].position.xyz - worldPosition.xyz;
 
         if (type == 1) // smerove
         {
-            lightToVector = -lights[index].direction.xyz;
+            fragmentToLightVector = -lights[index].direction.xyz;
         }
 
-        vec3 L = normalize(lightToVector);
+        vec3 normalizedFragmentToLight = normalize(fragmentToLightVector);
 
-        float dotProduct = max(dot(N, L), 0.0);
+        float dotProduct = max(dot(normalVector, normalizedFragmentToLight), 0.0);
         vec4 diffuse = dotProduct * vec4(objectColor, 1.0);
 
         if (isTree || useVertexColor)
@@ -67,7 +70,7 @@ void main(void)
         }
         if (type == 2) // reflektor
         {
-            float spot = dot(normalize(lights[index].direction.xyz), -L);
+            float spot = dot(normalize(lights[index].direction.xyz), -normalizedFragmentToLight);
 
             float alpha = 0.98; // no light
             //between = smooth transition
@@ -86,7 +89,7 @@ void main(void)
         }
         else if (type == 0 || type == 2) // bodove nebo reflektor
         {
-            att = attenuation(length(lightToVector), lightAttenuations[index].x, lightAttenuations[index].y, lightAttenuations[index].z);
+            att = attenuation(length(fragmentToLightVector), lightAttenuations[index].x, lightAttenuations[index].y, lightAttenuations[index].z);
         }
 
         result += att * lights[index].diffuse * diffuse;

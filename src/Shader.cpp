@@ -6,6 +6,8 @@
 #include <string>
 #include <iterator>
 
+#include "Light.hpp"
+
 Shader::Shader() : shaderID(0)
 {
 }
@@ -41,6 +43,18 @@ void Shader::createShaderFromFile(GLenum shaderType, const char* shaderFile)
 		exit(-1);
 	}
 	std::string shaderCode((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+
+
+
+
+	std::string lightLimit = "#define MAX_LIGHTS " + std::to_string(Light::MaxLights) + "\n";
+
+	size_t versionEnd = shaderCode.find('\n');
+	shaderCode.insert(versionEnd + 1, lightLimit);
+
+
+
+
 
 	const char* source = shaderCode.c_str();
 	glShaderSource(shaderID, 1, &source, nullptr);

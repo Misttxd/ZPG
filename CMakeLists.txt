@@ -7,7 +7,7 @@ add_executable(ZPG ${ZPG_SOURCES})
 target_compile_features(ZPG PRIVATE cxx_std_20)
 
 target_include_directories(ZPG PRIVATE
-    Include
+    include
     Libraries/glad/include
     Libraries/glfw/include
     Libraries/glm

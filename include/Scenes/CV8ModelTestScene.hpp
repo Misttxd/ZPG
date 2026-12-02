@@ -18,15 +18,9 @@ public:
         DrawableObject& skybox = addObject(DrawableObjectFactory::create(ObjectType::Skybox, skyProgram));
 
         glEnable(GL_TEXTURE_CUBE_MAP_SEAMLESS);
-        skybox.texture = skyboxTexture.getId();
-        skybox.textureTarget = GL_TEXTURE_CUBE_MAP;
-        //skybox.textureUnit = 4;
-        skybox.alwaysOnTop = true;
+        skybox.setTexture(skyboxTexture);
 
-        camera.move(-1.0f, 0.0f, 0.0f, 0.8 / 3.0);
-        camera.move(0.0f, 1.0f, 0.0f, 1.85 / 3.0);
-        camera.move(0.0f, 0.0f, 1.0f, 0.5);
-        camera.rotate(-900.0f, 55.0f);
+        skybox.alwaysOnTop = true;
 
         ShaderProgram& program = addShaderProgram("shaders/texture.vert", "shaders/texture.frag");
         DrawableObject& eb408 = addObject(DrawableObjectFactory::create(ObjectType::EB408, program));
@@ -41,15 +35,15 @@ public:
 
 
 
-        eb408.texture = eb408Texture.getId();
-        door.texture = doorTexture.getId();
-        whiteboard.texture = whiteboardTexture.getId();
+        eb408.setTexture(eb408Texture);
+        door.setTexture(doorTexture);
+        whiteboard.setTexture(whiteboardTexture);
 
         DrawableObject& shrek = addObject(DrawableObjectFactory::create(ObjectType::Shrek, program));
         DrawableObject& fiona = addObject(DrawableObjectFactory::create(ObjectType::Fiona, program));
 
-        shrek.texture = shrekTexture.getId();
-        fiona.texture = fionaTexture.getId();
+        shrek.setTexture(shrekTexture);
+        fiona.setTexture(fionaTexture);
 
         shrek.transformation.translate(-3.08f, 0.01f, 5.98f);
         shrek.transformation.rotate(90.0f, 0.0f, 1.0f, 0.0f);

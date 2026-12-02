@@ -3,7 +3,7 @@
 #include <glad/gl.h>
 #include "Shader.h"
 #include "Material.h"
-#include "Light.h"
+#include "Light.hpp"
 #include <vector>
 #include <memory>
 
@@ -31,6 +31,9 @@ public:
 
 	void onCameraChanged(const glm::mat4& view, const glm::mat4& projection, const glm::vec3& eye) override;
 
+
+
+
 private:
 	GLuint shaderProgram;
 
@@ -38,4 +41,5 @@ private:
 	Shader fragmentShader;
 
 	GLuint lightBuffer = 0;
+
 };

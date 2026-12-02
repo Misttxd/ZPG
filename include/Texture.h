@@ -12,11 +12,13 @@ public:
     Texture(const Texture&) = delete;
     Texture& operator=(const Texture&) = delete;
 
-    GLuint getId() const { return id; }
+    void bind(int unit = 0) const;
 
 private:
+    static GLuint loadTexture(const char* path);
+    static GLuint loadCubemap(const char* const (&paths)[6]);
+
     GLuint id;
+    GLenum target;
 };
 
-GLuint loadTexture(const char* path);
-GLuint loadCubemap(const char* const (&paths)[6]);

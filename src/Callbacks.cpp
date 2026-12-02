@@ -11,7 +11,7 @@ void key_callback(GLFWwindow* window, int key, int scancode, int action, int mod
 	Application* app = static_cast<Application*>(glfwGetWindowUserPointer(window));
 	if (app != nullptr)
 	{
-		app->getInputManager().handleKey(key, action);
+		app->getInputManager().handleKey(key, action, mods);
 	}
 	printf("key_callback [%d,%d,%d,%d] \n", key, scancode, action, mods);
 }

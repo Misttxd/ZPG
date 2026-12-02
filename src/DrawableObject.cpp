@@ -1,5 +1,6 @@
 #include "DrawableObject.h"
 #include "Model.h"
+#include "Texture.h"
 
 #include <glm/gtc/matrix_transform.hpp>
 #include <stdexcept>
@@ -14,7 +15,10 @@ DrawableObject::DrawableObject(const std::shared_ptr<Model>& model, ShaderProgra
 
 void DrawableObject::draw(double time)
 {
-	shaderProgram.setUniform("modelMatrix", getModelMatrix(time));
+	if (instanceCount == 0)
+	{
+		shaderProgram.setUniform("modelMatrix", getModelMatrix(time));
+	}
 	shaderProgram.setMaterial(material);
 
 	bool restoreDepthTest = alwaysOnTop && glIsEnabled(GL_DEPTH_TEST);
@@ -24,15 +28,20 @@ void DrawableObject::draw(double time)
 		glDisable(GL_DEPTH_TEST);
 	}
 
-	if (texture != 0)
+	if (textureObject != nullptr)
 	{
-		glActiveTexture(GL_TEXTURE0 + textureUnit);
-		//glBindTexture(GL_TEXTURE_2D, texture);
-		glBindTexture(textureTarget, texture);
+		textureObject->bind(textureUnit);
 		shaderProgram.setUniformInt("textureUnitID", textureUnit);
 	}
 
-	model->draw();
+	if (instanceCount > 0)
+	{
+		model->drawInstanced(instanceCount);
+	}
+	else
+	{
+		model->draw();
+	}
 
 	if (restoreDepthTest)
 	{
@@ -59,13 +68,29 @@ void DrawableObject::drawOutline(ShaderProgram& program, double time)
 	model->draw();
 }
 
+void DrawableObject::setTexture(const Texture& newTexture, int unit)
+{
+	textureObject = &newTexture;
+	textureUnit = unit;
+}
+
 int DrawableObject::getId()
 {
 
 	return this->id;
 }
 
-void DrawableObject::setId(int noveId)
+void DrawableObject::setId(int newId)
 {
-	this->id = noveId;
+	this->id = newId;
 }
+
+void DrawableObject::setInstanceMatrices(const std::vector<glm::mat4>& matrices)
+{
+	model->setInstanceMatrices(matrices);
+	instanceCount = static_cast<int>(matrices.size());
+}
+
+
+
+
