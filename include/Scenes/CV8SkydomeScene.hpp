@@ -53,7 +53,6 @@ public:
     }
 
 private:
-    /*GLuint textures[5] = {};*/
     
     Texture skydomeTexture{"Textures/skydome.jpg"};
     Texture fenceTexture{"textures/wooden_fence.png"};

@@ -6,9 +6,6 @@
 
 #include "InputManager.h"
 
-class CV9Scene;
-class ModelPreviewScene;
-
 class Application
 {
 public:
@@ -25,8 +22,4 @@ private:
 	SceneManager sceneManager;
 	InputManager inputManager{window, sceneManager};
 
-	GLFWwindow* previewWindow = nullptr;
-	std::unique_ptr<ModelPreviewScene> previewScene;
-
-	void drawPreview(const CV9Scene& scene, double time);
 };

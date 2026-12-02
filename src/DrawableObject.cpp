@@ -59,12 +59,12 @@ void DrawableObject::drawOutline(ShaderProgram& program, double time)
 
 	glm::mat4x4 outlineMatrix = (glm::scale(getModelMatrix(time), glm::vec3(1.06f)));
 
-	outlineMatrix[3].y -= 0.06f;
+	outlineMatrix[3].y = -0.06f;
 
 	program.setUniform("modelMatrix", outlineMatrix);
 
 
-	program.setUniform("objectColor", 1.0f, 0.72f, 0.05f); //orange
+	program.setUniform("objectColor", 1.0f, 0.65f, 0.0f); //orange
 	model->draw();
 }
 

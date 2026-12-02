@@ -38,10 +38,6 @@ public:
 
 
 
-	virtual bool wantsPreviewWindow() const 
-	{ 
-		return false; 
-	}
 
 	void removeObject(DrawableObject* object);
 

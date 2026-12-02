@@ -72,6 +72,19 @@ void main(void)
         surfaceColor *= texel;
         ambient.rgb *= texel;
     }
+
+    if (isTree || useVertexColor) //gray without 
+    {
+        ambient.rgb *= vertexColor;
+
+    }
+    if (isTree)
+    {
+        float shading = 0.5 + 0.6 * max(normalVector.y, 0.0); //leaf shading
+        ambient.rgb *= shading;
+    }
+
+
     vec4 result = ambient;
 
     for (int i = 0; i < numberOfLights; i++)

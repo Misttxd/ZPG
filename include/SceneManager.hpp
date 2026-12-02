@@ -19,7 +19,9 @@ public:
     void addScene(std::unique_ptr<Scene> scene)
     {
         if (!scene)
+        {
             throw std::invalid_argument("Scene must not be null.");
+        }
 
         scenes.push_back(std::move(scene));
     }
@@ -27,7 +29,9 @@ public:
     void switchScene(std::size_t index)
     {
         if (index < scenes.size())
+        {
             activeScene = index;
+        }
     }
 
     Scene& getActiveScene()

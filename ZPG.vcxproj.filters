@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
   <ItemGroup>
     <Filter Include="src">
@@ -22,8 +22,10 @@
     <Filter Include="Models">
       <UniqueIdentifier>{8b76d3f6-0067-48ee-859f-38b0d7fce272}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Include" />
     <Filter Include="Models\TexturedModels" />
+    <Filter Include="Textures\forestSkybox">
+      <UniqueIdentifier>{a83007f1-0f47-4fd7-9cdc-df122ec9d992}</UniqueIdentifier>
+    </Filter>
     <Filter Include="include\Scenes\CV9">
       <UniqueIdentifier>{30d11bc7-7553-4b8e-aeef-56dea658385f}</UniqueIdentifier>
     </Filter>
@@ -73,11 +75,8 @@
     <ClInclude Include="Models\rocket.h">
       <Filter>Models</Filter>
     </ClInclude>
-    <ClInclude Include="Include\OpenGL.h">
+    <ClInclude Include="Models\OpenGL.h">
       <Filter>Models</Filter>
-    </ClInclude>
-    <ClInclude Include="include\Scenes\ModelPreviewScene.hpp">
-      <Filter>include\Scenes\CV9</Filter>
     </ClInclude>
     <ClInclude Include="Include\Scenes\CV9Scene.hpp">
       <Filter>include\Scenes\CV9</Filter>
@@ -156,40 +155,40 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Include\Application.h">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\Callbacks.h">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\DrawableObject.h">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\DrawableObjectFactory.h">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\ICameraObserver.h">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\ITransformation.hpp">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\InputManager.h">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\Light.hpp">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\Material.h">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\Model.h">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\Rotation.hpp">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\Scale.hpp">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\Scenes\CV8ModelTestScene.hpp">
       <Filter>include\Scenes</Filter>
@@ -210,6 +209,18 @@
       <Filter>include\Scenes</Filter>
     </ClInclude>
     <ClInclude Include="Include\Scenes\LightingScene.hpp">
+      <Filter>include\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Scenes\ColorInterpolationScene.hpp">
+      <Filter>include\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Scenes\PhongAmbientScene.hpp">
+      <Filter>include\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Scenes\PhongDiffuseScene.hpp">
+      <Filter>include\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Scenes\PhongSpecularScene.hpp">
       <Filter>include\Scenes</Filter>
     </ClInclude>
     <ClInclude Include="Include\Scenes\AmbientLightScene.hpp">
@@ -236,29 +247,29 @@
     <ClInclude Include="Include\Scenes\SolarSystemScene.hpp">
       <Filter>include\Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="Include\Scenes\TransformationScene.hpp">
+    <ClInclude Include="Include\Scenes\TriangleTranslateRotateScene.hpp">
       <Filter>include\Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="Include\Scenes\TriangleScene.hpp">
+    <ClInclude Include="Include\Scenes\TriangleRotateTranslateScene.hpp">
       <Filter>include\Scenes</Filter>
     </ClInclude>
     <ClInclude Include="Include\Shader.h">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\ShaderProgram.h">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\Texture.h">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\Transformation.h">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\Translation.hpp">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Include\camera.h">
-      <Filter>Include</Filter>
+      <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Models\BRU0098.h">
       <Filter>Models</Filter>
@@ -334,6 +345,27 @@
     </None>
     <None Include="Textures\grass.png">
       <Filter>Textures</Filter>
+    </None>
+    <None Include="Textures\moon_00_0.png">
+      <Filter>Textures</Filter>
+    </None>
+    <None Include="Textures\forestSkybox\right.jpg">
+      <Filter>Textures\forestSkybox</Filter>
+    </None>
+    <None Include="Textures\forestSkybox\left.jpg">
+      <Filter>Textures\forestSkybox</Filter>
+    </None>
+    <None Include="Textures\forestSkybox\top.jpg">
+      <Filter>Textures\forestSkybox</Filter>
+    </None>
+    <None Include="Textures\forestSkybox\bottom.jpg">
+      <Filter>Textures\forestSkybox</Filter>
+    </None>
+    <None Include="Textures\forestSkybox\front.jpg">
+      <Filter>Textures\forestSkybox</Filter>
+    </None>
+    <None Include="Textures\forestSkybox\back.jpg">
+      <Filter>Textures\forestSkybox</Filter>
     </None>
     <None Include="Textures\shrek.png">
       <Filter>Textures</Filter>
