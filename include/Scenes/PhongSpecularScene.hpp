@@ -16,7 +16,7 @@ public:
             glm::vec3(-0.8f, 0.6f, -1.0f), glm::vec3(0.8f, 0.6f, -1.0f),
             glm::vec3(-0.8f, -0.6f, -1.0f), glm::vec3(0.8f, -0.6f, -1.0f)
         };
-        const float shininessValues[] = { 2.0f, 8.0f, 32.0f, 128.0f };
+        const float shininessValues[] = { 1.0f, 8.0f, 32.0f, 128.0f };
 
         for (int i = 0; i < 4; i++)
         {

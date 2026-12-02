@@ -15,10 +15,10 @@ public:
 		ShaderProgram& phongProgram = addShaderProgram("shaders/lighting.vert", "shaders/phong.frag");
 		ShaderProgram& blinnProgram = addShaderProgram("shaders/lighting.vert", "shaders/blinnPhong.frag");
 
-		DrawableObject& ball1 = addObject(DrawableObjectFactory::create(ObjectType::Sphere, phongProgram));
-		DrawableObject& ball2 = addObject(DrawableObjectFactory::create(ObjectType::Sphere, phongProgram));
+		DrawableObject& ball1 = addObject(DrawableObjectFactory::create(ObjectType::Sphere, ambientProgram));
+		DrawableObject& ball2 = addObject(DrawableObjectFactory::create(ObjectType::Sphere, lambertProgram));
 		DrawableObject& ball3 = addObject(DrawableObjectFactory::create(ObjectType::Sphere, phongProgram));
-		DrawableObject& ball4 = addObject(DrawableObjectFactory::create(ObjectType::Sphere, phongProgram));
+		DrawableObject& ball4 = addObject(DrawableObjectFactory::create(ObjectType::Sphere, blinnProgram));
 	
         addLight(Light::point(glm::vec3(0.0f), glm::vec3(1.0f), glm::vec3(1.0f, 0.0f, 0.0f)));
 

@@ -5,6 +5,7 @@
 #include "Texture.h"
 #include "camera.h"
 #include "Model.h"
+#include "Light.hpp"
 
 #include <GLFW/glfw3.h>
 #include <cmath>
@@ -31,10 +32,12 @@ public:
 
         //Terrain
         ShaderProgram& terrainProgram = addShaderProgram("shaders/texture.vert", "shaders/texture.frag");
+        //terrainProgram.setUniformInt("useTexture", 1);
         DrawableObject& terrain = addObject(DrawableObjectFactory::create(ObjectType::Terrain, terrainProgram));
         terrainId = terrain.getId();
         terrain.setTexture(grassTexture);
         terrain.transformation.scale(0.30f);
+
 
         //Model shaders
         treeProgram = &addShaderProgram("shaders/lighting.vert", "shaders/phong.frag");
@@ -44,8 +47,9 @@ public:
         outlineProgram = &addShaderProgram("shaders/lighting.vert", "shaders/ambient.frag");
 
         //light
-        addLight(Light::point(glm::vec3(-10.0f, 25.0f, 10.0f), glm::vec3(1.0f), glm::vec3(1.0f, 0.0f, 0.0f)));
-        addLight(Light::point(glm::vec3(10.0f, 6.0f, -15.0f), glm::vec3(0.5f), glm::vec3(1.0f, 0.0f, 0.0f)));
+       addLight(Light::point(glm::vec3(-10.0f, 25.0f, 10.0f), glm::vec3(1.0f), glm::vec3(1.0f, 0.0f, 0.0f)));
+       addLight(Light::point(glm::vec3(10.0f, 6.0f, -15.0f), glm::vec3(0.5f), glm::vec3(1.0f, 0.0f, 0.0f)));
+
 
        
         const int treeCount = 12;
@@ -97,23 +101,6 @@ public:
         glDepthMask(GL_FALSE); //Vypne zápis hloubky
         outlinedObject->drawOutline(*outlineProgram, elapsedTime); //Vykreslí obrys zvětšeným modelem
         glDepthMask(GL_TRUE); //Obnoví zápis hloubky
-    }
-
-    ObjectType getPreviewModel() const
-    {
-        if (outlinedObject)
-        {
-            return outlinedObject->type;
-        }
-        else
-        {
-            return modelToPlace;
-        }
-    }
-
-    bool wantsPreviewWindow() const override
-    {
-        return dualWindow;
     }
 
 private:
@@ -279,7 +266,6 @@ private:
         return object;
     }
 
-    bool dualWindow = 1;
     ObjectType modelToPlace = ObjectType::Tree;
     GLuint terrainId = 0;
 

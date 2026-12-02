@@ -78,13 +78,13 @@ void Model::setInstanceMatrices(const std::vector<glm::mat4>& matrices)
 	}
 
 	glBindBuffer(GL_ARRAY_BUFFER, instanceVBO);
-	glBufferData(GL_ARRAY_BUFFER, matrices.size() * sizeof(glm::mat4), matrices.data(), GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, matrices.size() * sizeof(glm::mat4), matrices.data(), GL_STATIC_DRAW); //GL_STATIC_DRAW -> Matricies only made in initial generation
 
 	for (int i = 0; i < 4; i++)
 	{
 		glEnableVertexAttribArray(3 + i);
 		glVertexAttribPointer(3 + i, 4, GL_FLOAT, GL_FALSE, sizeof(glm::mat4), (void*)(i * sizeof(glm::vec4)) );
-		glVertexAttribDivisor(3 + i, 1);
+		glVertexAttribDivisor(3 + i, 1); //glVertexAttribDivisor -> Use same atribut value for all vrchol jedné instance, take next value for next instance
 	}
 }
 

@@ -4,7 +4,9 @@
 void InputManager::handleKey(int key, int action, int mods)
 {
     if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
+    {
         glfwSetWindowShouldClose(window, GL_TRUE);
+    }
 
     if (sceneManager.handleKey(key, action, mods))
     {

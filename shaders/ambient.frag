@@ -12,7 +12,7 @@ void main(void)
 {
     out_Color = vec4(objectColor, 1.0);
 
-    if (isTree || useVertexColor) // Stejny vyber barvy jako u ostatnich modelu.
+    if (isTree || useVertexColor) 
     {
         out_Color = vec4(vertexColor * objectColor, 1.0);
     }

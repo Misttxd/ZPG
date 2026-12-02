@@ -75,10 +75,10 @@ public:
 private:
     glm::vec3 getPoint(float t) const
     {
-        int curveCount = static_cast<int>((points.size() - 1) / 3);
+        int curveCount = static_cast<int>((points.size() - 1) / 3); //napr. (7 − 1) / 3 = 2 curves
 
         float curveT = t * static_cast<float>(curveCount);
-        int curveIndex = static_cast<int>(curveT);
+        int curveIndex = static_cast<int>(curveT); //1.2 is curve 2
 
         if (curveIndex == curveCount)
         {

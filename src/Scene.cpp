@@ -45,6 +45,12 @@ void Scene::update(double deltaTime, float clockTime)
 void Scene::Draw()
 {
 	glEnable(GL_STENCIL_TEST);
+
+
+	//Situation												Operation
+	//Passes stencil test									GL_KEEP (keep value)
+	//Passes stencil test but not depth test				GL_KEEP	(keep value)
+	//Passes both tests										GL_REPLACE (replace value with reference ID)
 	glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
 
 
@@ -58,7 +64,7 @@ void Scene::Draw()
 	{
 
 
-		glStencilFunc(GL_ALWAYS, object->getId(), 0xFF);
+		glStencilFunc(GL_ALWAYS, object->getId(), 0xFF); //always -> always passes, reference value, 11111111
 		object->draw(elapsedTime);
 	}
 }
@@ -79,6 +85,8 @@ void Scene::readClickedPixel(GLint x, GLint y, int width, int height)
 	glReadPixels(x, newY, 1, 1, GL_DEPTH_COMPONENT, GL_FLOAT, &depth);
 	glReadPixels(x, newY, 1, 1, GL_STENCIL_INDEX, GL_UNSIGNED_INT, &index);
 
+	//depth = 0.0f
+
 	std::printf("Clicked on pixel %d, %d, color %02hhx%02hhx%02hhx%02hhx, depth %f, stencil index %u\n", x, y, color[0], color[1], color[2], color[3], depth, index);
 
 	if (camera && depth < 1.0f)
@@ -87,7 +95,7 @@ void Scene::readClickedPixel(GLint x, GLint y, int width, int height)
 		const glm::mat4& view = camera->getViewMatrix();
 		const glm::mat4& projection = camera->getProjectionMatrix();
 		glm::vec4 viewport(0, 0, width, height);
-		glm::vec3 pos = glm::unProject(screenPoint, view, projection, viewport);
+		glm::vec3 pos = glm::unProject(screenPoint, view, projection, viewport); //world position
 
 		onWorldClick(index, pos);
 

@@ -29,7 +29,9 @@ public:
     void switchScene(std::size_t index)
     {
         if (index < scenes.size())
+        {
             activeScene = index;
+        }
     }
 
     Scene& getActiveScene()

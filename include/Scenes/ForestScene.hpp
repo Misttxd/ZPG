@@ -5,6 +5,7 @@
 #include "DrawableObjectFactory.h"
 #include <cstdlib>
 #include <cmath>
+#include <ctime>
 #include "camera.h"
 #include <GLFW/glfw3.h>
 
@@ -27,6 +28,8 @@ public:
         ShaderProgram& fireflyProgram = addShaderProgram("shaders/lighting.vert", "shaders/ambient.frag");
         shrekProgram = &addShaderProgram("shaders/lighting.vert", "shaders/phong.frag");
         ShaderProgram& moonProgram = addShaderProgram("shaders/lighting.vert", "shaders/phong.frag");
+        clockProgram = &addShaderProgram("shaders/clock.vert", "shaders/ambient.frag");
+        clockProgram->setUniformInt("useVertexColor", 1);
 
         treeProgram.setUniformInt("isTree", 1);
         groundProgram.setUniformInt("useTexture", 1);
@@ -68,9 +71,20 @@ public:
         ground.transformation.translate(0.0f, -1.5f, -13.5f);
         ground.transformation.scale(50.0f);
 
+        // Hodiny na dvou mistech 
+        DrawableObject& clock1 = addObject(DrawableObjectFactory::create(ObjectType::Clock, *clockProgram));
+        clock1.transformation.translate(-3.0f, 0.0f, -5.0f);
+        clock1.transformation.rotate(180.0f, 0.0f, 1.0f, 0.0f);
+        clock1.transformation.scale(-0.7f, 0.7f, 0.7f);
+
+        DrawableObject& clock2 = addObject(DrawableObjectFactory::create(ObjectType::Clock, *clockProgram));
+        clock2.transformation.translate(4.0f, 0.0f, -12.0f);
+        clock2.transformation.rotate(150.0f, 0.0f, 1.0f, 0.0f);
+        clock2.transformation.scale(-0.7f, 0.7f, 0.7f);
+
         // Stromy a trava
-        const int bushesCount = 1000;
-        const int treeCount = 100;
+        const int bushesCount = 10000;
+        const int treeCount = 1000;
 
         DrawableObject& tree = addObject(DrawableObjectFactory::create(ObjectType::Tree, treeProgram));
         tree.material = forestMaterial;
@@ -120,7 +134,7 @@ public:
         }
 
         // Svetlo mesice a baterka
-        moon.light = &addLight(Light::directional(glm::vec3(0.0f, -20.0f, 30.0f), glm::vec3(1.1f)));
+        moon.light = &addLight(Light::directional(glm::vec3(0.0f, -20.0f, 30.0f), glm::vec3(0.3f)));
 
 
         flashlight = &addLight(Light::spot(
@@ -138,6 +152,19 @@ public:
     void update(double deltaTime, float clockTime) override
     {
         Scene::update(deltaTime, clockTime);
+        //clock time
+        std::time_t now = std::time(nullptr);
+        std::tm localTime{};
+#ifdef _WIN32
+        if (localtime_s(&localTime, &now) == 0)
+#else
+        if (localtime_r(&now, &localTime) != nullptr)
+#endif
+        {
+            float seconds = static_cast<float>((localTime.tm_hour % 12) * 3600 + localTime.tm_min * 60 + localTime.tm_sec);
+            clockProgram->setUniform("time", seconds);
+        }
+        //clock time
 
         fireflyTime += static_cast<float>(deltaTime);
         for (int i = 0; i < FireFlyCount; i++)
@@ -265,6 +292,7 @@ private:
     Texture shrekTexture{ "Textures/shrek.png" };
     Texture moonTexture{ "Textures/moon_00_0.png" };
     ShaderProgram* shrekProgram = nullptr;
+    ShaderProgram* clockProgram = nullptr;
     DrawableObject* shrek = nullptr;
     glm::vec3 shrekPosition{ 0.0f };
 

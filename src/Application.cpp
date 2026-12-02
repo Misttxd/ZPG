@@ -13,9 +13,9 @@
 
 #include "Callbacks.h"
 
-#include "Scenes/TransformationScene.hpp"
 #include "Scenes/SolarSystemScene.hpp"
-#include "Scenes/TriangleScene.hpp"
+#include "Scenes/TriangleTranslateRotateScene.hpp"
+#include "Scenes/TriangleRotateTranslateScene.hpp"
 #include "Scenes/ColorInterpolationScene.hpp"
 #include "Scenes/ForestScene.hpp"
 #include "Scenes/LightingScene.hpp"
@@ -32,7 +32,6 @@
 #include "Scenes/FionaScene.hpp"
 #include "Scenes/CV8ModelTestScene.hpp"
 #include "Scenes/CV9Scene.hpp"
-#include "Scenes/ModelPreviewScene.hpp"
 
 
 #include "camera.h"
@@ -43,15 +42,6 @@ Application::Application() : window(nullptr)
 
 Application::~Application()
 {
-	if (previewWindow)
-	{
-		glfwMakeContextCurrent(previewWindow);
-		glUseProgram(0);
-		previewScene.reset();
-		glfwDestroyWindow(previewWindow);
-		glfwMakeContextCurrent(window);
-	}
-
 	if (window != nullptr)
 	{
 		glUseProgram(0);
@@ -117,52 +107,8 @@ bool Application::initialization()
 	return true;
 }
 
-void Application::drawPreview(const CV9Scene& scene, double time)
-{
-	if (!previewWindow)
-	{
-		glfwWindowHint(GLFW_FOCUSED, GLFW_FALSE);
-		glfwWindowHint(GLFW_FOCUS_ON_SHOW, GLFW_FALSE);
-		previewWindow = glfwCreateWindow(320, 320, "Preview", nullptr, window);
-		glfwWindowHint(GLFW_FOCUSED, GLFW_TRUE);
-		glfwWindowHint(GLFW_FOCUS_ON_SHOW, GLFW_TRUE);
-
-		if (!previewWindow)
-			return;
-
-		glfwSetWindowCloseCallback(previewWindow, glfwHideWindow);
-		glfwMakeContextCurrent(previewWindow);
-		glEnable(GL_DEPTH_TEST);
-		glClearColor(0.12f, 0.12f, 0.12f, 1.0f);
-
-		previewScene = std::make_unique<ModelPreviewScene>();
-	}
-	else
-	{
-		if (glfwWindowShouldClose(previewWindow))
-			return;
-
-		if (!glfwGetWindowAttrib(previewWindow, GLFW_VISIBLE))
-			glfwShowWindow(previewWindow);
-
-		glfwMakeContextCurrent(previewWindow);
-	}
-
-	int width, height;
-	glfwGetFramebufferSize(previewWindow, &width, &height);
-	glViewport(0, 0, width, height);
-	previewScene->getCamera()->setPerspective(width, height);
-
-	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-	previewScene->drawModel(scene.getPreviewModel(), time);
-	glfwSwapBuffers(previewWindow);
-
-	glfwMakeContextCurrent(window);
-}
-
 void Application::run()
 {
-	// sceneManager.addScene(std::make_unique<TransformationScene>());
 	sceneManager.addScene(std::make_unique<SolarSystemScene>());
 	sceneManager.addScene(std::make_unique<ForestScene>());
 	// sceneManager.addScene(std::make_unique<LightingScene>());
@@ -180,6 +126,8 @@ void Application::run()
 	sceneManager.addScene(std::make_unique<PhongDiffuseScene>());
 	sceneManager.addScene(std::make_unique<PhongSpecularScene>());
 	sceneManager.addScene(std::make_unique<ColorInterpolationScene>());
+	sceneManager.addScene(std::make_unique<TriangleTranslateRotateScene>());
+	sceneManager.addScene(std::make_unique<TriangleRotateTranslateScene>());
 	sceneManager.switchScene(1);
 
 	glfwSetWindowTitle(window, sceneManager.getActiveScene().getName().c_str());
@@ -187,7 +135,6 @@ void Application::run()
 	int width, height;
 	glfwGetFramebufferSize(window, &width, &height);
 
-	//glViewport(0, 0, width, height);
 	inputManager.handleResize(width, height);
 
 
@@ -219,16 +166,7 @@ void Application::run()
 
 		glfwSwapBuffers(window);
 
-		const auto* cv9 = dynamic_cast<const CV9Scene*>(&scene);
-		if (cv9 && scene.wantsPreviewWindow())
-		{
-			drawPreview(*cv9, currentTime);
-		}
-		else if (previewWindow)
-		{
-			glfwHideWindow(previewWindow);
-			glfwSetWindowShouldClose(previewWindow, GLFW_FALSE);
-		}
+
 	}
 
 }

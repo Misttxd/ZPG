@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -35,7 +35,6 @@
   <ItemGroup>
     <ClInclude Include="include\BezierCurve.hpp" />
     <ClInclude Include="include\PathTransformation.hpp" />
-    <ClInclude Include="include\Scenes\ModelPreviewScene.hpp" />
     <ClInclude Include="Models\clock.h" />
     <ClInclude Include="Models\rocket.h" />
   </ItemGroup>
@@ -72,7 +71,7 @@
     <ClInclude Include="Include\Light.hpp" />
     <ClInclude Include="Include\Material.h" />
     <ClInclude Include="Include\Model.h" />
-    <ClInclude Include="Include\OpenGL.h" />
+    <ClInclude Include="Models\OpenGL.h" />
     <ClInclude Include="Include\Rotation.hpp" />
     <ClInclude Include="Include\Scale.hpp" />
     <ClInclude Include="Include\Scenes\CV8ModelTestScene.hpp" />
@@ -95,8 +94,8 @@
     <ClInclude Include="Include\SceneManager.hpp" />
     <ClInclude Include="Include\SceneSignature.hpp" />
     <ClInclude Include="Include\Scenes\SolarSystemScene.hpp" />
-    <ClInclude Include="Include\Scenes\TransformationScene.hpp" />
-    <ClInclude Include="Include\Scenes\TriangleScene.hpp" />
+    <ClInclude Include="Include\Scenes\TriangleTranslateRotateScene.hpp" />
+    <ClInclude Include="Include\Scenes\TriangleRotateTranslateScene.hpp" />
     <ClInclude Include="Include\Shader.h" />
     <ClInclude Include="Include\ShaderProgram.h" />
     <ClInclude Include="Include\Texture.h" />
@@ -129,6 +128,13 @@
     <None Include="Textures\T_door_basecolor.png" />
     <None Include="Textures\fiona.png" />
     <None Include="Textures\grass.png" />
+    <None Include="Textures\moon_00_0.png" />
+    <None Include="Textures\forestSkybox\right.jpg" />
+    <None Include="Textures\forestSkybox\left.jpg" />
+    <None Include="Textures\forestSkybox\top.jpg" />
+    <None Include="Textures\forestSkybox\bottom.jpg" />
+    <None Include="Textures\forestSkybox\front.jpg" />
+    <None Include="Textures\forestSkybox\back.jpg" />
     <None Include="Textures\shrek.png" />
     <None Include="Textures\toiled.jpg" />
     <None Include="Textures\whiteboard_transformace.png" />
