@@ -33,7 +33,7 @@ public:
 
         treeProgram.setUniformInt("isTree", 1);
         groundProgram.setUniformInt("useTexture", 1);
-        groundProgram.setUniform("textureRepeat", 50.0f); //TODO L
+        groundProgram.setUniform("textureRepeat", 50.0f);
         shrekProgram->setUniformInt("useTexture", 1);
         moonProgram.setUniformInt("useTexture", 1);
 

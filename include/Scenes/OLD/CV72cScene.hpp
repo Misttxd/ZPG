@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../Scene.h"
+#include "../../Scene.h"
 #include "DrawableObjectFactory.h"
 #include "camera.h"
 
@@ -10,7 +10,7 @@ public:
     CV72cScene() : Scene("CV7 2c")
     {
         createCamera();
-        auto& program = addShaderProgram("shaders/lighting.vert", "shaders/cv7Correct.frag");
+        auto& program = addShaderProgram("shaders/lighting.vert", "shaders/OLD/cv7Correct.frag");
         auto& ball = addObject(DrawableObjectFactory::create(ObjectType::Sphere, program));
         ball.transformation.scale(0.8f);
         ball.material.color = glm::vec3(0.385f, 0.647f, 0.812f);

@@ -147,8 +147,9 @@ private:
             hasRouteStart = false;
         }
 
-        if (key != GLFW_KEY_P)
+        if (key != GLFW_KEY_P) {
             return;
+        }
 
         hasRouteStart = false;
         switch (mode)
