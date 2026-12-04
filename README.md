@@ -1,6 +1,6 @@
 # ZPG – Computer Graphics Fundamentals
 
-A course project demonstrating 3D graphics in C++ and OpenGL. The application includes interactive scenes such as a solar system and a forest, alongside examples of transformations, lighting, and texturing.
+Project demonstrating 3D graphics in C++ and OpenGL. The application includes interactive scenes such as a solar system and a forest, alongside examples of transformations, lighting, and texturing.
 
 ## Project Contents
 
@@ -21,17 +21,3 @@ A course project demonstrating 3D graphics in C++ and OpenGL. The application in
 - Textured models, skyboxes, and a skydome.
 - Instanced rendering of trees and bushes in the forest scene.
 - Mouse picking for interaction with scene objects and placement of path control points.
-
-## Technologies Used
-
-- **Language and graphics:** C++20, OpenGL, GLSL.
-- **Libraries:** GLFW, GLAD, GLM, stb_image.
-- **Project:** Visual Studio.
-
-## Controls
-
-- **Tab / Shift+Tab:** Switch between scenes.
-- **WASD / Q and E:** Move the camera horizontally / vertically.
-- **Right mouse button + mouse movement:** Rotate the camera.
-- **Mouse wheel:** Adjust camera speed.
-- **Esc:** Exit the application.
